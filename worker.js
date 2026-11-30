@@ -1,6 +1,9 @@
 // omaps-cn 静态资源入口：html_handling=none 保持 /insights/<slug>.html 直链
 // （与迁移前 URL 契约一致，canonical 同指向 .html），并补根路径与目录 index 映射。
 // 2026-11-30 纠正 CF assets 默认去后缀行为：无后缀历史 URL 301 归位 .html。
+// 主机名收敛：非 www 主机（apex omaps.cn、workers.dev 预览域）一律 301 到 www，
+// 避免双入口重复内容稀释搜索引擎收录（对齐 xomaps.com 模式；apex 绑定 Custom Domain 后自动生效）。
+const CANONICAL_HOST = "www.omaps.cn";
 
 // 无后缀历史 URL（CF assets auto-trailing-slash 时期被 307 收录）301 归位
 const REDIRECTS = {
@@ -16,10 +19,16 @@ const REDIRECTS = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname !== CANONICAL_HOST) {
+      return Response.redirect(
+        "https://" + CANONICAL_HOST + url.pathname + url.search,
+        301,
+      );
+    }
     const target = REDIRECTS[url.pathname];
     if (target) {
       return Response.redirect(
-        "https://" + url.hostname + target + url.search,
+        "https://" + CANONICAL_HOST + target + url.search,
         301,
       );
     }
