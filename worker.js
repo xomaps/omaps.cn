@@ -32,15 +32,21 @@ export default {
         301,
       );
     }
-    // html_handling=none 关闭了 index.html 的默认映射，这里显式补上
+    // html_handling=none 关闭了 index.html 的默认映射，这里显式补上。
+    // 用干净的 Request（不继承浏览器导航头 Sec-Fetch-Mode: navigate），
+    // 避免 ASSETS.fetch 对导航型子请求套用 assets-first 的 404 兜底。
     if (url.pathname === "/") {
       return env.ASSETS.fetch(
-        new Request(new URL("/index.html", url.origin), request),
+        new Request(new URL("/index.html", url.origin), {
+          method: request.method,
+        }),
       );
     }
     if (url.pathname === "/insights" || url.pathname === "/insights/") {
       return env.ASSETS.fetch(
-        new Request(new URL("/insights/index.html", url.origin), request),
+        new Request(new URL("/insights/index.html", url.origin), {
+          method: request.method,
+        }),
       );
     }
     return env.ASSETS.fetch(request);
