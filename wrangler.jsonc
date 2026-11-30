@@ -11,6 +11,14 @@
   "name": "omaps-cn",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // 关闭 workers.dev 生产与版本预览 URL：本 Worker 只经 www.omaps.cn 路由对外，
+  // 避免每次 deploy 自动生成公开入口（旧版本预览 URL 会跑旧代码、暴露旧版内容）
+  "workers_dev": false,
+  "preview_urls": false,
+  // 显式声明路由：让每次 deploy 有可部署目标（否则 No targets deployed，只传版本不生效）
+  "routes": [
+    { "pattern": "www.omaps.cn", "zone_name": "omaps.cn" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
