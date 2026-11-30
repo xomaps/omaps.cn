@@ -1,0 +1,39 @@
+// omaps-cn 静态资源入口：html_handling=none 保持 /insights/<slug>.html 直链
+// （与迁移前 URL 契约一致，canonical 同指向 .html），并补根路径与目录 index 映射。
+// 2026-11-30 纠正 CF assets 默认去后缀行为：无后缀历史 URL 301 归位 .html。
+
+// 无后缀历史 URL（CF assets auto-trailing-slash 时期被 307 收录）301 归位
+const REDIRECTS = {
+  "/insights/how-to-choose-point-management-software":
+    "/insights/how-to-choose-point-management-software.html",
+  "/insights/outdoor-advertising-workflow":
+    "/insights/outdoor-advertising-workflow.html",
+  "/insights/point-management-pitfalls":
+    "/insights/point-management-pitfalls.html",
+  "/insights/when-to-replace-excel": "/insights/when-to-replace-excel.html",
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const target = REDIRECTS[url.pathname];
+    if (target) {
+      return Response.redirect(
+        "https://" + url.hostname + target + url.search,
+        301,
+      );
+    }
+    // html_handling=none 关闭了 index.html 的默认映射，这里显式补上
+    if (url.pathname === "/") {
+      return env.ASSETS.fetch(
+        new Request(new URL("/index.html", url.origin), request),
+      );
+    }
+    if (url.pathname === "/insights" || url.pathname === "/insights/") {
+      return env.ASSETS.fetch(
+        new Request(new URL("/insights/index.html", url.origin), request),
+      );
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

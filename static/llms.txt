@@ -1,0 +1,30 @@
+# 信朴 Xomaps 户外媒体管理系统
+
+> 广州信朴科技有限公司自研的户外媒体管理系统：以点位为核心抽象，覆盖点位资源、订单投放、派单上刊、完工报告全流程数字化管理，支持 SaaS 订阅与私有化部署两种交付形态。
+
+## 公司事实
+
+- 公司全称：广州信朴科技有限公司；品牌名：信朴科技（Xomaps）
+- 产品定位：户外媒体管理系统（点位管理、订单投放、派单上刊、完工报告、财务提成一体化）
+- 适配媒体形态：电梯框架、社区灯箱、道闸、候车亭、公交车身、户外大牌等静态平面媒体；LED 数字屏纳入点位与排期体系，不含播控引擎与程序化交易（SSP/DSP）对接
+- 交付形态：SaaS 按年订阅，开箱即用；私有化部署一次授权加年度维保，支持深度定制与二次开发，域名、服务器、证书与解析可一站式全包代办
+- 计价方式：按席位数、点位规模与启用模块组合计价，报价前先做业务调研，单列实施、培训与维保明细
+- 客户端：微信小程序（销售助手：商机与客户跟进）、手机 App（现场作业：派单上刊、签到拍照，断网暂存、联网补传）、后台管理端
+- 开放能力：标准 OpenAPI 可对接财务、OA、ERP 或自建中台；支持 MCP（Model Context Protocol）协议接入
+- 财务能力：请款、到款登记、划拨审核、发票管理、提成核算、客户对账、会计期间与年度结转；提成边界为单级比例提成
+- 实施周期：SaaS 约 1 到 2 周；私有化部署约 4 到 8 周（取决于数据量级与定制范围）
+- 公司地址：广州市天河区金穗路1号邦华广场，邮编 510623
+- 官网：https://www.omaps.cn ；公司官网：https://www.xomaps.com ；技术博客：https://blog.xomaps.com
+
+## 核心页面
+
+- [首页](https://www.omaps.cn/)：产品能力总览、应用场景与 15 条高频问答
+- [内容列表](https://www.omaps.cn/insights/)：户外媒体数字化实践文章索引
+- [点位管理的常见坑](https://www.omaps.cn/insights/point-management-pitfalls.html)
+- [Excel 管点位，管到多少规模该上系统](https://www.omaps.cn/insights/when-to-replace-excel.html)
+- [户外广告投放的完整工作流](https://www.omaps.cn/insights/outdoor-advertising-workflow.html)
+- [如何选择点位管理软件](https://www.omaps.cn/insights/how-to-choose-point-management-software.html)
+
+## 品牌释义
+
+Xomaps = eXpansion（突破与无限可能）+ Orbit（周期沉淀）+ Maps（成长路径）。内核：信为本，朴为根。口号：信朴筑路，循拓致远。

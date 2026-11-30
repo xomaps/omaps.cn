@@ -1,10 +1,32 @@
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://www.omaps.cn/sitemap.xml
-
-# Disallow admin and private paths
 Disallow: /admin/
 Disallow: /api/
 Disallow: /private/
+
+# AI 搜索与生成引擎爬虫：明确允许抓取（GEO）
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://www.omaps.cn/sitemap.xml
