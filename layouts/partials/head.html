@@ -44,6 +44,25 @@
   {{ if .Section }}
   <link rel="stylesheet" href="/css/article.css" />
   {{ end }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "广州信朴科技有限公司",
+    "alternateName": ["信朴科技", "Xomaps"],
+    "url": "https://www.omaps.cn",
+    "sameAs": ["https://www.xomaps.com", "https://blog.xomaps.com", "https://github.com/xomaps"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "信朴 Xomaps · 户外媒体管理系统",
+    "alternateName": "Xomaps",
+    "url": "https://www.omaps.cn"
+  }
+  </script>
   {{ if .IsHome }}
   <noscript><style>.faq-a { display: block !important; }</style></noscript>
 
@@ -158,6 +177,17 @@
   </script>
   {{ end }}
   {{ if .IsPage }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.omaps.cn/" },
+      { "@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.omaps.cn/insights/" },
+      { "@type": "ListItem", "position": 3, "name": {{ .Title }}, "item": {{ .Permalink }} }
+    ]
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
