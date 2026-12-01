@@ -158,6 +158,11 @@ body { padding-top: 72px; }
 .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-desc { font-size: 18px; color: var(--text-muted); margin: 0 auto 30px; max-width: 620px; }
 .hero-actions { display: flex; gap: 14px; margin-bottom: 38px; flex-wrap: wrap; justify-content: center; }
+.hero-promo {
+  margin: -14px auto 30px; max-width: 720px; padding: 10px 20px;
+  border-radius: 999px; background: var(--primary-soft); color: var(--primary);
+  font-size: 14px; font-weight: 600; line-height: 1.6;
+}
 .hero-stats { display: flex; gap: 28px; align-items: center; justify-content: center; }
 .stat-item strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
 .stat-item span { color: var(--text-muted); font-size: 14px; }
