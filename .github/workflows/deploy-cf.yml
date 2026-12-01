@@ -1,9 +1,10 @@
-name: Deploy to Cloudflare Workers
+name: Deploy to Cloudflare Workers and self-hosted
 
-# 推送 main 即重新部署 CF Worker omaps-cn（与 GitHub Pages 并行，两套托管都保持最新）
-# 前置：仓库 Secrets 配置 CLOUDFLARE_API_TOKEN
-#   （CF 控制台 → My Profile → API Tokens → Create Token → 模板 "Edit Cloudflare Workers"，
-#     Account Resources 选 jokeway 账号；Worker 名 omaps-cn，assets 部署权限即够）
+# 推送 main 双线部署：CF Worker omaps-cn（回退线）+ 自建服务器 rsync（2026-12-01 自托管）
+# Secrets：CLOUDFLARE_API_TOKEN（CF 回退线）；SERVER_HOST / SERVER_USER / SERVER_SSH_KEY（自托管线，
+#   未配置时自托管步骤自动跳过，不影响 CF 线）。
+# 服务器目录：/work/omaps-deploy/nginx/sites/omaps-site（容器 /usr/share/nginx/omaps-site），
+#   证书与上线顺序见 deploy-saas 仓 docs/sites-deploy.md。
 on:
   push:
     branches: [main]
@@ -37,3 +38,21 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: bash scripts/deploy-cf.sh
+
+      - name: Deploy to self-hosted server (rsync over SSH)
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$SERVER_HOST" ] || [ -z "$SERVER_USER" ]; then
+            echo "::warning::SERVER_SSH_KEY / SERVER_HOST / SERVER_USER 未配置，跳过自托管部署"
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            dist/ "$SERVER_USER@$SERVER_HOST:/work/omaps-deploy/nginx/sites/omaps-site/"
+          echo "已同步到 $SERVER_HOST:/work/omaps-deploy/nginx/sites/omaps-site"
