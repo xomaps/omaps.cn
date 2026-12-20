@@ -696,3 +696,19 @@ body { padding-top: 72px; }
 @keyframes loaderBar{0%{background-position:0 0}100%{background-position:200% 0}}
 #page-loader .loader-percent{font-size:12px;color:rgba(10,14,26,.5);letter-spacing:.22em;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){#page-loader{display:none}}
+
+/* Promotion 优惠活动栏目 */
+.promo-section{background:linear-gradient(180deg,var(--primary-soft) 0%,#fff 42%)}
+.promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:900px;margin:0 auto}
+.promo-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:30px 32px;box-shadow:var(--shadow)}
+.promo-card--saas{border-top:4px solid var(--primary)}
+.promo-card--private{border-top:4px solid var(--primary-deep)}
+.promo-card-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:5px 14px;margin-bottom:16px}
+.promo-card h3{font-size:24px;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+.promo-card p{font-size:15px;line-height:1.75;color:var(--text-muted);margin:0}
+.promo-note{max-width:900px;margin:24px auto 0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 28px;text-align:center}
+.promo-eligibility{font-size:15px;font-weight:600;color:var(--primary-deep);margin:0 0 14px;line-height:1.7}
+.promo-notes{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;text-align:left}
+.promo-notes li{font-size:13px;color:var(--text-muted);line-height:1.6;padding-left:16px;position:relative}
+.promo-notes li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--primary)}
+@media(max-width:760px){.promo-grid{grid-template-columns:1fr}.promo-notes{grid-template-columns:1fr}}

@@ -12,7 +12,9 @@
             <a class="btn btn-primary btn-lg" href="#contact">预约演示</a>
             <a class="btn btn-outline btn-lg" href="#features">了解功能</a>
           </div>
-          <p class="hero-promo">拓客期福利：前 20 家开通系统的客户，免实施费与培训费，上线后业务陪跑，适当定制免费（复杂需求单独评估）；名额按开通时间排序，细则以报价单为准。</p>
+          {{ with hugo.Data.promotion }}{{ if .active }}
+          <p class="hero-promo">{{ .short }}</p>
+          {{ end }}{{ end }}
           <div class="hero-stats">
             <div class="stat-item"><strong data-count="4">0</strong><span>步走完一次投放</span></div>
             <div class="stat-divider"></div>
@@ -657,6 +659,38 @@
       </div>
     </section>
 
+    <!-- Promotion -->
+    {{ with hugo.Data.promotion }}{{ if .active }}
+    <section class="section promo-section" id="promotion">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-badge">限时优惠 <span class="en">Promotion</span></span>
+          <h2>{{ .title }}</h2>
+          <p>{{ .subtitle }}</p>
+        </div>
+        <div class="promo-grid">
+          <article class="promo-card promo-card--saas">
+            <div class="promo-card-tag">SaaS 版</div>
+            <h3>付一年，用两年</h3>
+            <p>{{ .saas }}</p>
+          </article>
+          <article class="promo-card promo-card--private">
+            <div class="promo-card-tag">私有化部署</div>
+            <h3>送次年运维费</h3>
+            <p>{{ .private }}</p>
+          </article>
+        </div>
+        <div class="promo-note">
+          <p class="promo-eligibility">{{ .eligibility }}</p>
+          <ul class="promo-notes">
+            {{ range .notes }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          <a class="btn btn-primary" href="#contact">获取报价</a>
+        </div>
+      </div>
+    </section>
+    {{ end }}{{ end }}
+
     <!-- FAQ -->
     <section class="section alt" id="faq">
       <div class="container">
@@ -763,7 +797,7 @@
               <span class="faq-icon" aria-hidden="true"></span>
             </button>
             <div class="faq-a" id="faq-a10" role="region">
-              <p>按点位规模与开通的功能模块计价，按年收取，不限账号数：SaaS 按年订阅，本地部署为一次性初装费加年度运维费，起步 3000 元/年。报价前先做一轮业务调研，出方案和报价单，列明包含的开通、数据导入、培训与支持内容，不做隐形收费。拓客期内前 20 家开通系统的客户免实施费与培训费，并享上线后业务陪跑与适当定制免费（复杂需求单独评估），名额按开通时间排序，细则以报价单为准。</p>
+              <p>按点位规模与开通的功能模块计价，按年收取，不限账号数：SaaS 按年订阅，本地部署为一次性初装费加年度运维费，起步 3000 元/年。报价前先做一轮业务调研，出方案和报价单，列明包含的开通、数据导入、培训与支持内容，不做隐形收费。{{ with hugo.Data.promotion }}{{ if .active }}当前优惠：{{ .eligibility }}{{ .saas }}{{ .private }}细则以报价单为准。{{ end }}{{ end }}</p>
             </div>
           </div>
 
@@ -861,7 +895,7 @@
         <div class="section-head">
           <span class="section-badge">联系我们 <span class="en">Contact</span></span>
           <h2>升级数字化管理之旅</h2>
-          <p>拓客期福利：前 20 家开通系统的客户，免实施费与培训费，上线后业务陪跑，适当定制免费（复杂需求单独评估）；名额按开通时间排序，细则以报价单为准。</p>
+          {{ with hugo.Data.promotion }}{{ if .active }}<p>{{ .short }}</p>{{ end }}{{ end }}
         </div>
         <div class="contact-grid">
           <div class="contact-item"><span>商务咨询</span><strong>冯小姐：189 2610 8189</strong></div>
