@@ -661,32 +661,34 @@
 
     <!-- Promotion -->
     {{ with hugo.Data.promotion }}{{ if .active }}
-    <section class="section promo-section" id="promotion">
+    <section class="section" id="promotion">
       <div class="container">
         <div class="section-head">
-          <span class="section-badge">限时优惠 <span class="en">Promotion</span></span>
+          <span class="section-badge">最新优惠 <span class="en">Promotion</span></span>
           <h2>{{ .title }}</h2>
           <p>{{ .subtitle }}</p>
         </div>
-        <div class="promo-grid">
-          <article class="promo-card promo-card--saas">
-            <div class="promo-card-tag">SaaS 版</div>
+        <div class="deploy-grid">
+          <article class="deploy-card highlight">
+            <div class="deploy-tag">SaaS 版</div>
             <h3>付一年，用两年</h3>
             <p>{{ .saas }}</p>
+            <ul>
+              {{ range .saasNotes }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            <a class="btn btn-primary" href="#contact">获取报价</a>
           </article>
-          <article class="promo-card promo-card--private">
-            <div class="promo-card-tag">私有化部署</div>
+          <article class="deploy-card">
+            <div class="deploy-tag">私有化部署</div>
             <h3>送次年运维费</h3>
             <p>{{ .private }}</p>
+            <ul>
+              {{ range .privateNotes }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            <a class="btn btn-outline" href="#contact">咨询私有化</a>
           </article>
         </div>
-        <div class="promo-note">
-          <p class="promo-eligibility">{{ .eligibility }}</p>
-          <ul class="promo-notes">
-            {{ range .notes }}<li>{{ . }}</li>{{ end }}
-          </ul>
-          <a class="btn btn-primary" href="#contact">获取报价</a>
-        </div>
+        <p class="promo-fineprint">{{ .eligibility }}{{ .commonNote }}</p>
       </div>
     </section>
     {{ end }}{{ end }}
