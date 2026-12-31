@@ -9,7 +9,7 @@
 | 路径 | 说明 |
 |---|---|
 | `hugo.toml` | Hugo 站点配置（uglyURLs 文件式输出，保持 `/insights/<slug>.html` 路径不变） |
-| `content/` | 页面内容（`_index.md` 首页、`insights/*.md` 四篇文章、`insights/_index.md` 列表页） |
+| `content/` | 页面内容（`_index.md` 首页、各专题页 `<section>/_index.md`、`insights/*.md` 四篇文章、`insights/_index.md` 列表页） |
 | `layouts/` | 模板（partial 化的 head/header/footer/side-tools 等，首页与文章页分调度） |
 | `static/` | 原静态资源原样迁入（css/js/images/favicon/CNAME/robots/sitemap/webmanifest） |
 | `wrangler.jsonc` `scripts/deploy-cf.sh` | Cloudflare Workers 部署（worker 名 omaps-cn，见下节） |
@@ -22,8 +22,29 @@
 - URL 保持文件式：`uglyURLs = true` + `[permalinks] insights = "/insights/:filename"`；列表页 front matter `url: "/insights/index.html"` 固定路径。
 - `disableKinds` 关掉 taxonomy/term/rss/sitemap/robotsTXT——sitemap.xml 与 robots.txt 用 static/ 下的自有版本。
 - `disableHugoGeneratorInject = true` 关掉 Hugo 注入的 generator meta，产物与旧站字节级对齐。
-- 关键词 meta 用 `{{ delimit .Params.keywords ", " }}` 渲染（直接输出 `.Params.keywords` 会带方括号）。
+- 关键词 meta 用 `{{ delimit .Keywords ", " }}` 渲染（Hugo 0.169 起 `.Params.keywords` 已弃用）。
 - 保真验收：6 页 HTML 与旧站逐 token diff 全 PASS（脚本 /tmp/hugo-migrate-verify.py 口径：URL 归一化后比 head meta 与 body 文本/属性）。唯一登记差异：悬浮栏 App 二维码副标题由「点击前往下载页」统一为首页口径「派单上刊，拍照上传」。
+
+## 页面结构：单页拆多页（2027-01-01）
+
+原首页 15 个区块拆成 7 个专题页 + 首页导览，每页独立 title/description/keywords/canonical/JSON-LD，便于搜索引擎单页收录：
+
+| 路径 | 内容来源（`layouts/partials/sections/`） | 说明 |
+|---|---|---|
+| `/` | Hero + 平台导览（8 张入口卡）+ `promotion.html` | 首页保留定位与导览，最新优惠仍随 `data/promotion.yaml` 开关显隐 |
+| `/features/` | `features`、`map`、`workflow`、`scenarios`、`mobile`、`advantages` | 点位管理：地图、流程、场景、移动端、优势 |
+| `/biz/` | `biz`、`finance` | 业财一体：业务中台 + 财务结算 |
+| `/capabilities/` | 模板内联 | 更多功能（客户、财务、人力、协同、智能） |
+| `/deployment/` | `deployment`、`fit` | 部署方式与适配边界 |
+| `/cases/` | `cases` | 客户案例 |
+| `/faq/` | `faq` | 18 条常见问题，FAQPage JSON-LD 只在本页输出 |
+| `/contact/` | `contact` | 联系我们 |
+| `/insights/` | `insights/*.md` | 行业洞察（导航与页脚走 `header-insights` / `footer-simple`） |
+
+- 导航与页脚：非 insights 页统一走 `header-home.html` / `footer-home.html`（绝对路径，当前栏目 `aria-current="page"`）；insights 页走 `header-insights.html` / `footer-simple.html`。
+- 新开专题页要点：`content/<slug>/_index.md` 写 `url: "/<slug>/index.html"` + `breadcrumb`（面包屑短名）；`layouts/<slug>/list.html` 只做 `define "main"` + page-hero + partial；`worker.js` 的 `INDEX_PAGES`、`static/sitemap.xml`、`static/llms.txt` 同步登记。
+- 旧锚点兼容：访客命中 `/#features`、`/#faq` 等旧链接时，`static/js/main.js` 按映射跳到对应专题页（含页内锚点）。
+- 页内背景：`.section` 与 `.section.alt` 在各页内保持白 / 浅灰相间，拆页后已按各页顺序重排。
 
 ## 每日热点（news）已下线（2026-11-23）
 

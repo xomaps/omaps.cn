@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <main id="main">
+    <section class="page-hero page-hero--wide" id="top">
+      <div class="container">
+        <h1>一家社区媒体运营商<br /><span class="gradient-text">从排期到报告的三段转变</span></h1>
+        <p>电梯海报与社区灯箱是社区媒体最常见的两种点位形态。下面三个阶段取自同一家运营商的真实上线过程，覆盖资源与排期、上刊执行与报告交付；按约定不披露客户名称，成效一律用可核对的定性表述。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/contact/">预约演示</a>
+          <a class="btn btn-outline btn-lg" href="/features/">看点位管理功能</a>
+        </div>
+      </div>
+    </section>
+
+{{ partial "sections/cases.html" . }}
+{{ partial "sections/cta-band.html" (dict
+  "title" "你的业务也卡在这三个环节？"
+  "desc" "把现在的排期、上刊与报告流程讲给我们听，按你的媒体类型给一份落地路径与报价。"
+  "primaryHref" "/contact/" "primaryLabel" "预约演示"
+  "secondaryHref" "/faq/" "secondaryLabel" "查看常见问题") }}
+  </main>
+{{ end }}

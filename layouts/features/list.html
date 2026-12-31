@@ -1,0 +1,34 @@
+{{ define "main" }}
+  <main id="main">
+    <section class="page-hero page-hero--wide" id="top">
+      <div class="container">
+        <h1>户外媒体点位管理系统<br /><span class="gradient-text">从选点到完工报告，一套走完</span></h1>
+        <p>点位、排期、订单、派单上刊与完工报告在同一套数据里流转：后台管资源与订单，现场用手机端签到拍照，空位、在投与经营数据随时可查。适配电梯框架、社区灯箱、道闸、候车亭、车身与大牌等静态平面媒体。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/contact/">预约演示</a>
+          <a class="btn btn-outline btn-lg" href="/capabilities/">看更多功能</a>
+        </div>
+        <nav class="quick-nav" aria-label="页面导航">
+          <a href="#features">核心功能</a>
+          <a href="#map">地图管控</a>
+          <a href="#workflow">操作流程</a>
+          <a href="#scenarios">业务场景</a>
+          <a href="#mobile">移动端作业</a>
+          <a href="#advantages">核心优势</a>
+        </nav>
+      </div>
+    </section>
+
+{{ partial "sections/features.html" . }}
+{{ partial "sections/map.html" . }}
+{{ partial "sections/workflow.html" . }}
+{{ partial "sections/scenarios.html" . }}
+{{ partial "sections/mobile.html" . }}
+{{ partial "sections/advantages.html" . }}
+{{ partial "sections/cta-band.html" (dict
+  "title" "想看看点位管理实际怎么用？"
+  "desc" "按你的媒体类型与点位规模，用一批样例数据现场演示选点、锁点、派单上刊与完工报告。"
+  "primaryHref" "/contact/" "primaryLabel" "预约演示"
+  "secondaryHref" "/faq/" "secondaryLabel" "查看常见问题") }}
+  </main>
+{{ end }}

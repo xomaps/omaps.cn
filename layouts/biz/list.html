@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <main id="main">
+    <section class="page-hero page-hero--wide" id="top">
+      <div class="container">
+        <h1>点位是资源，客户与合同才是收入<br /><span class="gradient-text">业务与财务，一条链算清楚</span></h1>
+        <p>从客户、商机、销售合同跟到请款、到款、开票、提成与对账，单据挂在同一套数据上；销售、财务与管理者看到的是同一份结果，不用在表格与聊天记录之间来回倒数据。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/contact/">预约演示</a>
+          <a class="btn btn-outline btn-lg" href="/capabilities/">看更多功能</a>
+        </div>
+        <nav class="quick-nav" aria-label="页面导航">
+          <a href="#biz">业务中台</a>
+          <a href="#finance">财务结算</a>
+        </nav>
+      </div>
+    </section>
+
+{{ partial "sections/biz.html" . }}
+{{ partial "sections/finance.html" . }}
+{{ partial "sections/cta-band.html" (dict
+  "title" "想让业务和财务用同一份数据？"
+  "desc" "把现在的合同、请款与提成流程说给我们听，我们按你的业务形态给出配置建议与报价。"
+  "primaryHref" "/contact/" "primaryLabel" "预约演示"
+  "secondaryHref" "/cases/" "secondaryLabel" "查看客户案例") }}
+  </main>
+{{ end }}

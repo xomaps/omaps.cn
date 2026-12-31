@@ -1,15 +1,10 @@
-{{ if .IsHome }}
+{{ if eq .Section "insights" }}
 <footer class="site-footer">
-  <div class="container">
-{{ partial "footer-home.html" (dict "base" "") }}
-</footer>
-{{ else if eq .Section "capabilities" }}
-<footer class="site-footer">
-  <div class="container">
-{{ partial "footer-home.html" (dict "base" "/") }}
+{{ partial "footer-simple.html" . }}
 </footer>
 {{ else }}
 <footer class="site-footer">
-{{ partial "footer-simple.html" . }}
+  <div class="container">
+{{ partial "footer-home.html" . }}
 </footer>
 {{ end }}

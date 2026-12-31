@@ -1,0 +1,32 @@
+{{ with hugo.Data.promotion }}{{ if .active }}
+<section class="section alt" id="promotion">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-badge">最新优惠 <span class="en">Promotion</span></span>
+          <h2>{{ .title }}</h2>
+          <p>{{ .subtitle }}</p>
+        </div>
+        <div class="deploy-grid">
+          <article class="deploy-card highlight">
+            <div class="deploy-tag">SaaS 版</div>
+            <h3>付一年，用两年</h3>
+            <p>{{ .saas }}</p>
+            <ul>
+              {{ range .saasNotes }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            <a class="btn btn-primary" href="/contact/">获取报价</a>
+          </article>
+          <article class="deploy-card">
+            <div class="deploy-tag">私有化部署</div>
+            <h3>送次年运维费</h3>
+            <p>{{ .private }}</p>
+            <ul>
+              {{ range .privateNotes }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            <a class="btn btn-outline" href="/contact/">咨询私有化</a>
+          </article>
+        </div>
+        <p class="promo-fineprint">{{ .eligibility }}{{ .commonNote }}</p>
+      </div>
+    </section>
+{{ end }}{{ end }}

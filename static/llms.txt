@@ -19,8 +19,14 @@
 
 ## 核心页面
 
-- [首页](https://www.omaps.cn/)：产品能力总览、应用场景与 18 条高频问答
+- [首页](https://www.omaps.cn/)：产品定位、核心卖点与各专题页导览
+- [点位管理](https://www.omaps.cn/features/)：地图管控、空位筛选与排期锁点、派单上刊、移动端签到拍照与断网补传、完工报告与 PPT 生成、业务场景与核心优势
+- [业财一体](https://www.omaps.cn/biz/)：客户与商机、销售合同、请款到款、划拨审核、发票管理、提成核算、客户对账与账期结转
 - [更多功能](https://www.omaps.cn/capabilities/)：点位管理之外的客户与销售、财务与业财、组织与人力、协同与治理、智能与开放能力，以及共用底座与能力边界说明
+- [部署方式](https://www.omaps.cn/deployment/)：本地部署与 SaaS 订阅两种交付形态，以及适配边界（适合的业务形态与不在标准能力内的需求）
+- [客户案例](https://www.omaps.cn/cases/)：社区媒体运营商从排期、上刊到报告的三段真实上线转变
+- [常见问题](https://www.omaps.cn/faq/)：选型前最常被问到的 18 个问题（媒体类型、数据迁移、上线周期、收费、安全、集成）
+- [联系我们](https://www.omaps.cn/contact/)：商务电话、邮箱、公司地址与企业微信
 - [内容列表](https://www.omaps.cn/insights/)：户外媒体数字化实践文章索引
 - [点位管理的常见坑](https://www.omaps.cn/insights/point-management-pitfalls.html)
 - [Excel 管点位，管到多少规模该上系统](https://www.omaps.cn/insights/when-to-replace-excel.html)

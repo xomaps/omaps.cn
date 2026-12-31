@@ -1,5 +1,6 @@
 ---
 url: "/capabilities/index.html"
+breadcrumb: "更多功能"
 title: "更多功能 · 客户、财务、人力与协同 | 信朴 Xomaps"
 description: "点位管理之外，Xomaps 还把客户商机、销售与采购合同、请款到款开票提成、订单报销与成本核算、组织人力与考勤、统一审核中心、消息提醒、数据范围与开放接口放进同一套系统，共用同一租户与同一套权限。"
 ogtitle: "更多功能 · 点位管理之外的企业经营能力 | 信朴 Xomaps"

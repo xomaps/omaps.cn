@@ -16,6 +16,19 @@ const REDIRECTS = {
   "/insights/when-to-replace-excel": "/insights/when-to-replace-excel.html",
 };
 
+// 目录型页面（首页与各专题页列表）统一由 <路径>/index.html 承接
+const INDEX_PAGES = [
+  "/",
+  "/insights/",
+  "/capabilities/",
+  "/features/",
+  "/biz/",
+  "/deployment/",
+  "/cases/",
+  "/faq/",
+  "/contact/",
+];
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -35,24 +48,12 @@ export default {
     // html_handling=none 关闭了 index.html 的默认映射，这里显式补上。
     // 用干净的 Request（不继承浏览器导航头 Sec-Fetch-Mode: navigate），
     // 避免 ASSETS.fetch 对导航型子请求套用 assets-first 的 404 兜底。
-    if (url.pathname === "/") {
+    const normalized = url.pathname.endsWith("/")
+      ? url.pathname
+      : url.pathname + "/";
+    if (INDEX_PAGES.includes(normalized)) {
       return env.ASSETS.fetch(
-        new Request(new URL("/index.html", url.origin), {
-          method: request.method,
-        }),
-      );
-    }
-    if (url.pathname === "/insights" || url.pathname === "/insights/") {
-      return env.ASSETS.fetch(
-        new Request(new URL("/insights/index.html", url.origin), {
-          method: request.method,
-        }),
-      );
-    }
-    // 更多功能页（/capabilities/）与 insights 列表同样以 index.html 承接
-    if (url.pathname === "/capabilities" || url.pathname === "/capabilities/") {
-      return env.ASSETS.fetch(
-        new Request(new URL("/capabilities/index.html", url.origin), {
+        new Request(new URL(normalized + "index.html", url.origin), {
           method: request.method,
         }),
       );

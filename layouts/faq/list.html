@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <main id="main">
+    <section class="page-hero page-hero--wide" id="top">
+      <div class="container">
+        <h1>选型前最常被问到的<br /><span class="gradient-text">18 个问题</span></h1>
+        <p>关于媒体类型、数据迁移、上线周期、财务能力、数据安全、收费方式与系统集成，这里按实际客户提问频率整理，答案直接给结论与边界。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/contact/">联系我们</a>
+          <a class="btn btn-outline btn-lg" href="/capabilities/">看更多功能</a>
+        </div>
+      </div>
+    </section>
+
+{{ partial "sections/faq.html" . }}
+{{ partial "sections/cta-band.html" (dict
+  "title" "看完还有疑问？"
+  "desc" "直接致电 189 2610 8189，或留下业务场景与现有系统，我们按你的情况逐条回答。"
+  "primaryHref" "/contact/" "primaryLabel" "联系我们"
+  "secondaryHref" "https://saas.omaps.cn/#/media-entry" "secondaryLabel" "免费入驻") }}
+  </main>
+{{ end }}

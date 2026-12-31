@@ -1,5 +1,29 @@
 // 官网交互：移动端导航、数字滚动、滚动渐显、年份、头部收缩、悬浮联系栏
 document.addEventListener('DOMContentLoaded', function () {
+  // 单页拆多页后的旧锚点兼容：首页已不含这些区块，命中旧链接时跳到对应专题页
+  if (window.location.hash) {
+    var hashId = window.location.hash.slice(1);
+    var legacyAnchors = {
+      features: '/features/',
+      map: '/features/#map',
+      workflow: '/features/#workflow',
+      scenarios: '/features/#scenarios',
+      mobile: '/features/#mobile',
+      advantages: '/features/#advantages',
+      biz: '/biz/',
+      finance: '/biz/#finance',
+      deployment: '/deployment/',
+      fit: '/deployment/#fit',
+      cases: '/cases/',
+      faq: '/faq/',
+      contact: '/contact/'
+    };
+    if (legacyAnchors[hashId] && !document.getElementById(hashId)) {
+      window.location.replace(legacyAnchors[hashId]);
+      return;
+    }
+  }
+
   // 头部导航：滚动后收缩为居中圆角卡片
   var header = document.querySelector('.site-header');
   if (header) {
@@ -286,28 +310,4 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
   requestAnimationFrame(step);
-})();
-
-// 首页导航 scrollspy：滚动到对应区块时高亮菜单项（对齐 xomaps.com 导航选中态体验）
-(function () {
-  var navLinks = document.querySelectorAll('.nav a[href^="#"]');
-  if (!navLinks.length || !('IntersectionObserver' in window)) return;
-  var map = {};
-  navLinks.forEach(function (a) {
-    var id = (a.getAttribute('href') || '').slice(1);
-    if (id && document.getElementById(id)) map[id] = a;
-  });
-  var ids = Object.keys(map);
-  if (!ids.length) return;
-  var visible = {};
-  function refresh() {
-    var current = ids.filter(function (id) { return visible[id]; })[0] || null;
-    navLinks.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
-    if (current) { map[current].classList.add('active'); map[current].setAttribute('aria-current', 'true'); }
-  }
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
-    refresh();
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  ids.forEach(function (id) { spy.observe(document.getElementById(id)); });
 })();

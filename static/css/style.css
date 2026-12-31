@@ -700,7 +700,7 @@ body { padding-top: 72px; }
 /* Promotion 优惠活动栏目：复用 deploy-grid / deploy-card，仅保留脚注样式 */
 .promo-fineprint{max-width:900px;margin:22px auto 0;text-align:center;color:var(--text-muted);font-size:13px;line-height:1.7}
 
-/* 更多功能页（/capabilities/）：复用首页卡片与区块，仅补页内快捷导航与首屏排版 */
+/* 栏目专题页（/capabilities/、/features/ 等）：复用首页卡片与区块，仅补页内快捷导航与首屏排版 */
 .page-hero--wide h1 { font-size: 44px; }
 .page-hero--wide p { max-width: 780px; }
 .page-hero--wide .hero-actions { margin: 26px 0 0; }
@@ -716,3 +716,10 @@ body { padding-top: 72px; }
 @media (max-width: 900px) {
   .page-hero--wide h1 { font-size: 30px; }
 }
+
+/* 首页平台导览：整卡可点，尾部给出跳转提示 */
+a.cap-card { text-decoration: none; color: inherit; }
+.cap-card .cap-more { margin-top: auto; padding-top: 16px; color: var(--primary); font-size: 14px; font-weight: 600; }
+
+/* 栏目页底部行动条：独立 section 内不再叠加 56px 上边距 */
+.cta-card.cta-band { margin-top: 0; }

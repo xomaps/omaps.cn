@@ -73,8 +73,6 @@
   }
   </script>
   {{ if .IsHome }}
-  <noscript><style>.faq-a { display: block !important; }</style></noscript>
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -101,6 +99,10 @@
     }
   }
   </script>
+  {{ end }}
+  {{ if eq .Section "faq" }}
+  <noscript><style>.faq-a { display: block !important; }</style></noscript>
+
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -222,14 +224,16 @@
   }
   </script>
   {{ end }}
-  {{ if eq .Section "capabilities" }}
+  {{ if and .Section (ne .Section "insights") }}
+  {{- $crumb := .Title -}}
+  {{- with .Params.breadcrumb }}{{ $crumb = . }}{{ end -}}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.omaps.cn/" },
-      { "@type": "ListItem", "position": 2, "name": "更多功能", "item": "{{ $canonical }}" }
+      { "@type": "ListItem", "position": 2, "name": {{ $crumb }}, "item": "{{ $canonical }}" }
     ]
   }
   </script>

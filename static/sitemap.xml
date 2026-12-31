@@ -7,17 +7,65 @@
   <!-- 首页 -->
   <url>
     <loc>https://www.omaps.cn/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- 点位管理：地图管控、选点锁点、派单上刊、移动端作业与完工报告 -->
+  <url>
+    <loc>https://www.omaps.cn/features/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 业财一体：客户商机、销售合同、请款到款、发票提成与账期结转 -->
+  <url>
+    <loc>https://www.omaps.cn/biz/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- 更多功能：点位管理之外的客户、财务、人力、协同与开放能力 -->
   <url>
     <loc>https://www.omaps.cn/capabilities/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+
+  <!-- 部署方式与适配边界：本地部署、SaaS 订阅与能力边界 -->
+  <url>
+    <loc>https://www.omaps.cn/deployment/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 客户案例：社区媒体运营商从排期到报告的三段转变 -->
+  <url>
+    <loc>https://www.omaps.cn/cases/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 常见问题：选型前最常被问到的 18 个问题 -->
+  <url>
+    <loc>https://www.omaps.cn/faq/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 联系我们：预约演示、商务咨询与报价 -->
+  <url>
+    <loc>https://www.omaps.cn/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- 行业洞察列表 -->
