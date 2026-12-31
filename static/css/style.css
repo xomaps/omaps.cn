@@ -1,9 +1,9 @@
 :root {
-  --primary: #ff8000;
-  --primary-strong: #e67300;
-  --primary-deep: #cc5c00;
-  --primary-soft: #fff4eb;
-  --accent: #ffb84d;
+  --primary: #105db5;
+  --primary-strong: #0e54a3;
+  --primary-deep: #0d4a91;
+  --primary-soft: #ecf2f9;
+  --accent: #4a9be8;
   --ink: #0a0e1a;
   --text: #0a0e1a;
   --text-muted: #5a6577;
@@ -20,7 +20,7 @@
   --shadow-sm: 0 1px 2px rgba(10, 14, 26, 0.03), 0 2px 8px rgba(10, 14, 26, 0.04);
   --shadow: 0 8px 32px rgba(10, 14, 26, 0.06);
   --shadow-lg: 0 24px 64px rgba(10, 14, 26, 0.08);
-  --gradient: linear-gradient(135deg, #ff8000 0%, #ff9a2e 52%, #ffb84d 100%);
+  --gradient: linear-gradient(135deg, #105db5 0%, #2b7fd9 52%, #4a9be8 100%);
 }
 
 * { box-sizing: border-box; }
@@ -101,10 +101,10 @@ body { padding-top: 72px; }
   padding: 9px 16px; border-radius: 999px;
   background: var(--gradient); color: #fff;
   font-size: 13.5px; font-weight: 700; line-height: 1; white-space: nowrap;
-  box-shadow: 0 4px 14px -2px rgba(255, 128, 0, 0.45);
+  box-shadow: 0 4px 14px -2px rgba(16, 93, 181, 0.45);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.header-phone:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -2px rgba(255, 128, 0, 0.55); }
+.header-phone:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -2px rgba(16, 93, 181, 0.55); }
 .header-phone svg { width: 15px; height: 15px; flex-shrink: 0; }
 /* 空间紧张时电话先只留图标，再挤不下则整段收起（≤1200px 由汉堡菜单接管） */
 @media (max-width: 1360px) { .header-phone span { display: none; } .header-phone { padding: 9px 11px; } }
@@ -119,8 +119,8 @@ body { padding-top: 72px; }
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-lg { padding: 14px 30px; font-size: 15.5px; border-radius: 10px; }
-.btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 12px 28px -8px rgba(255, 128, 0, 0.6); }
-.btn-primary:hover { box-shadow: 0 16px 36px -8px rgba(255, 128, 0, 0.7); }
+.btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 12px 28px -8px rgba(16, 93, 181, 0.6); }
+.btn-primary:hover { box-shadow: 0 16px 36px -8px rgba(16, 93, 181, 0.7); }
 .btn-outline { border-color: var(--border-strong); color: var(--text); background: #fff; }
 .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
 .btn-ghost { color: var(--primary); background: transparent; }
@@ -132,8 +132,8 @@ body { padding-top: 72px; }
   padding: 88px 0 110px;
   overflow: hidden;
   background:
-    radial-gradient(900px 520px at 50% -10%, rgba(255, 128, 0, 0.12), transparent 60%),
-    radial-gradient(700px 420px at 100% 10%, rgba(255, 184, 77, 0.14), transparent 55%),
+    radial-gradient(900px 520px at 50% -10%, rgba(16, 93, 181, 0.12), transparent 60%),
+    radial-gradient(700px 420px at 100% 10%, rgba(74, 155, 232, 0.14), transparent 55%),
     linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
 }
 .hero::before {
@@ -270,7 +270,7 @@ body { padding-top: 72px; }
   border: 1px solid var(--border);
 }
 .mobile-entry-link { flex: 1.35; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-.mobile-entry-link:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 26px rgba(255, 128, 0, 0.18); }
+.mobile-entry-link:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 26px rgba(16, 93, 181, 0.18); }
 .mobile-entry-body { flex: 1; min-width: 0; }
 .mobile-entry-body strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--text); }
 .mobile-entry-body span { color: var(--text-muted); font-size: 14px; }
@@ -318,7 +318,7 @@ body { padding-top: 72px; }
 /* Map section */
 .map-section {
   background:
-    radial-gradient(900px 420px at 50% 0%, rgba(255, 128, 0, 0.07), transparent 62%),
+    radial-gradient(900px 420px at 50% 0%, rgba(16, 93, 181, 0.07), transparent 62%),
     linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -564,7 +564,7 @@ body { padding-top: 72px; }
   .flow-strip li span { padding: 6px 12px; font-size: 13px; }
 }
 
-/* ===== 右侧悬浮快捷联系栏（对齐 xomaps.com 版式，品牌橙配色） ===== */
+/* ===== 右侧悬浮快捷联系栏（对齐 xomaps.com 版式，品牌蓝配色） ===== */
 .side-tools {
   --st-brand: var(--primary);
   --st-brand-2: var(--accent);
@@ -582,7 +582,7 @@ body { padding-top: 72px; }
 }
 .side-tool:hover {
   background: var(--gradient); color: #fff; border-color: transparent;
-  transform: translateX(-4px); box-shadow: 0 8px 20px rgba(255, 128, 0, 0.35);
+  transform: translateX(-4px); box-shadow: 0 8px 20px rgba(16, 93, 181, 0.35);
 }
 .side-tool svg { width: 22px; height: 22px; }
 
@@ -623,10 +623,10 @@ body { padding-top: 72px; }
 /* 在线咨询：常驻品牌色 + 脉冲提示 */
 .side-tool.consult-btn {
   background: var(--gradient); color: #fff; border-color: transparent;
-  box-shadow: 0 6px 18px rgba(255, 128, 0, 0.40);
+  box-shadow: 0 6px 18px rgba(16, 93, 181, 0.40);
 }
 .side-tool.consult-btn:hover {
-  transform: translateX(-4px) scale(1.05); box-shadow: 0 10px 26px rgba(255, 128, 0, 0.55);
+  transform: translateX(-4px) scale(1.05); box-shadow: 0 10px 26px rgba(16, 93, 181, 0.55);
 }
 .side-tool.consult-btn .tip { background: var(--primary); color: #fff; border-color: transparent; }
 .side-tool.consult-btn .tip::after { border-left-color: var(--primary); }
@@ -681,10 +681,10 @@ body { padding-top: 72px; }
   .side-tool.consult-btn .ring { animation: none; }
 }
 
-/* ===== 全屏加载动画（对齐 xomaps.com 版式，品牌橙配色） ===== */
-#page-loader{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#fffdf9 0%,#fff4eb 45%,#ffffff 100%);transition:opacity .65s ease,visibility .65s ease}
+/* ===== 全屏加载动画（对齐 xomaps.com 版式，品牌蓝配色） ===== */
+#page-loader{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#f8fbff 0%,#ecf2f9 45%,#ffffff 100%);transition:opacity .65s ease,visibility .65s ease}
 #page-loader.done{opacity:0;visibility:hidden;pointer-events:none}
-#page-loader .loader-bg-blob{position:absolute;top:50%;left:50%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,128,0,.22) 0%,rgba(255,128,0,.08) 45%,transparent 65%);transform:translate(-50%,-50%);animation:loaderBlob 5.5s ease-in-out infinite}
+#page-loader .loader-bg-blob{position:absolute;top:50%;left:50%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(16,93,181,.22) 0%,rgba(16,93,181,.08) 45%,transparent 65%);transform:translate(-50%,-50%);animation:loaderBlob 5.5s ease-in-out infinite}
 @keyframes loaderBlob{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.9}50%{transform:translate(-50%,-50%) scale(1.25);opacity:.6}}
 #page-loader .loader-inner{text-align:center;color:var(--ink);position:relative;z-index:2;padding:0 24px}
 #page-loader .loader-logo img{height:88px;margin:0 auto 22px;animation:loaderPulse 2.2s ease-in-out infinite}
@@ -692,7 +692,7 @@ body { padding-top: 72px; }
 #page-loader .loader-slogan{font-size:20px;letter-spacing:.26em;color:rgba(10,14,26,.5);margin-bottom:12px}
 #page-loader .loader-brand{font-size:44px;font-weight:800;letter-spacing:.05em;margin-bottom:40px;color:var(--ink)}
 #page-loader .loader-progress{width:min(340px,72vw);height:2px;background:rgba(10,14,26,.12);border-radius:2px;margin:0 auto 16px;overflow:hidden}
-#page-loader .loader-progress .bar{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#ff8000,#ffb84d,#ff8000);background-size:200% 100%;animation:loaderBar 1.6s linear infinite;transition:width .12s linear}
+#page-loader .loader-progress .bar{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#105db5,#4a9be8,#105db5);background-size:200% 100%;animation:loaderBar 1.6s linear infinite;transition:width .12s linear}
 @keyframes loaderBar{0%{background-position:0 0}100%{background-position:200% 0}}
 #page-loader .loader-percent{font-size:12px;color:rgba(10,14,26,.5);letter-spacing:.22em;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){#page-loader{display:none}}

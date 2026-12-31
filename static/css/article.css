@@ -4,7 +4,7 @@
   padding: 76px 0 60px;
   text-align: center;
   background:
-    radial-gradient(900px 460px at 50% -20%, rgba(255, 128, 0, 0.10), transparent 60%),
+    radial-gradient(900px 460px at 50% -20%, rgba(16, 93, 181, 0.10), transparent 60%),
     var(--bg-alt);
   border-bottom: 1px solid var(--border);
 }
