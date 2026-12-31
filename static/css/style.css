@@ -24,7 +24,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 
 body {
   margin: 0;
@@ -699,3 +699,20 @@ body { padding-top: 72px; }
 
 /* Promotion 优惠活动栏目：复用 deploy-grid / deploy-card，仅保留脚注样式 */
 .promo-fineprint{max-width:900px;margin:22px auto 0;text-align:center;color:var(--text-muted);font-size:13px;line-height:1.7}
+
+/* 更多功能页（/capabilities/）：复用首页卡片与区块，仅补页内快捷导航与首屏排版 */
+.page-hero--wide h1 { font-size: 44px; }
+.page-hero--wide p { max-width: 780px; }
+.page-hero--wide .hero-actions { margin: 26px 0 0; }
+.section-more { margin: 26px 0 0; text-align: center; }
+.quick-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.quick-nav a {
+  display: inline-block; padding: 7px 16px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--border); color: var(--text-muted);
+  font-size: 13.5px; font-weight: 600;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.quick-nav a:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+@media (max-width: 900px) {
+  .page-hero--wide h1 { font-size: 30px; }
+}

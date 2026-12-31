@@ -49,6 +49,14 @@ export default {
         }),
       );
     }
+    // 更多功能页（/capabilities/）与 insights 列表同样以 index.html 承接
+    if (url.pathname === "/capabilities" || url.pathname === "/capabilities/") {
+      return env.ASSETS.fetch(
+        new Request(new URL("/capabilities/index.html", url.origin), {
+          method: request.method,
+        }),
+      );
+    }
     return env.ASSETS.fetch(request);
   },
 };

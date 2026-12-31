@@ -1,17 +1,18 @@
 <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="信朴 Xomaps 首页">
+      <a class="brand" href="{{ .base }}#top" aria-label="信朴 Xomaps 首页">
         <span class="brand-mark">O</span>
         <span class="brand-name">Xomaps<em>信朴</em>·户外媒体管理系统</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="主导航">
-        <a href="#features">点位管理</a>
-        <a href="#biz">业财一体</a>
-        <a href="#fit">适配边界</a>
-        <a href="#promotion">最新优惠</a>
-        <a href="#faq">常见问题</a>
-        <a href="#contact">联系我们</a>
+        <a href="{{ .base }}#features">点位管理</a>
+        <a href="/capabilities/"{{ if not .page.IsHome }} aria-current="page"{{ end }}>更多功能</a>
+        <a href="{{ .base }}#biz">业财一体</a>
+        <a href="{{ .base }}#fit">适配边界</a>
+        <a href="{{ .base }}#promotion">最新优惠</a>
+        <a href="{{ .base }}#faq">常见问题</a>
+        <a href="{{ .base }}#contact">联系我们</a>
       </nav>
 
       <div class="header-actions">

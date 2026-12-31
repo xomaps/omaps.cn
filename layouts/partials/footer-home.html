@@ -1,38 +1,39 @@
 <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand" href="#top" aria-label="信朴 Xomaps 首页">
+          <a class="brand" href="{{ .base }}#top" aria-label="信朴 Xomaps 首页">
             <span class="brand-mark">O</span>
             <span class="brand-name">Xomaps<em>信朴</em></span>
           </a>
-          <p>户外媒体管理系统，覆盖点位资源、订单投放、派单上刊、完工报告全流程，支持本地部署与 SaaS 订阅。</p>
+          <p>户外媒体管理系统，覆盖点位资源、订单投放、派单上刊、完工报告全流程，内置客户商机、合同、财务结算、组织人力与统一审核，支持本地部署与 SaaS 订阅。</p>
         </div>
 
         <nav class="footer-col" aria-label="产品导航">
           <h3>产品</h3>
-          <a href="#features">点位管理</a>
-          <a href="#map">地图管控</a>
-          <a href="#workflow">操作流程</a>
-          <a href="#scenarios">更多场景</a>
-          <a href="#mobile">移动端作业</a>
+          <a href="{{ .base }}#features">点位管理</a>
+          <a href="/capabilities/">更多功能</a>
+          <a href="{{ .base }}#map">地图管控</a>
+          <a href="{{ .base }}#workflow">操作流程</a>
+          <a href="{{ .base }}#scenarios">更多场景</a>
+          <a href="{{ .base }}#mobile">移动端作业</a>
         </nav>
 
         <nav class="footer-col" aria-label="业财一体导航">
           <h3>业财一体</h3>
-          <a href="#biz">客户与合同</a>
-          <a href="#finance">财务结算</a>
-          <a href="#advantages">核心优势</a>
+          <a href="{{ .base }}#biz">客户与合同</a>
+          <a href="{{ .base }}#finance">财务结算</a>
+          <a href="{{ .base }}#advantages">核心优势</a>
         </nav>
 
         <nav class="footer-col" aria-label="方案导航">
           <h3>方案</h3>
-          <a href="#deployment">部署方式</a>
-          <a href="#fit">适配边界</a>
-          <a href="#cases">客户案例</a>
+          <a href="{{ .base }}#deployment">部署方式</a>
+          <a href="{{ .base }}#fit">适配边界</a>
+          <a href="{{ .base }}#cases">客户案例</a>
         </nav>
 
         <nav class="footer-col" aria-label="支持导航">
           <h3>支持</h3>
-          <a href="#faq">常见问题</a>
+          <a href="{{ .base }}#faq">常见问题</a>
           <a href="/insights/">行业洞察</a>
           <a href="https://saas.omaps.cn/#/media-entry">免费入驻</a>
           <a href="https://saas.omaps.cn/#/login">登录系统</a>
